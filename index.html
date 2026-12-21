@@ -266,19 +266,36 @@
     }
 
     .service-art {
-      height: 128px;
+      aspect-ratio: 3 / 2;
       background: linear-gradient(135deg, #F8EFE3 0%, #EFE0CC 100%);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .service-art.service-art--photo {
+      padding: 0;
+    }
+
+    .service-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .service-card:hover .service-art img {
+      transform: scale(1.03);
     }
 
     .service-art svg {
       width: 100%;
-      max-width: 190px;
-      height: 98px;
+      max-width: 240px;
+      height: 140px;
     }
 
     .service-body { padding: 22px 24px 26px; }
@@ -484,12 +501,8 @@
 
         <!-- 2. Palmistry -->
         <div class="service-card">
-          <div class="service-art" aria-hidden="true">
-            <svg viewBox="0 0 200 100" fill="none">
-              <path d="M76 90 V58 C76 48 66 44 64 31 C63 25 68 23 71 29 L77 45 L79 18 C80 12 86 12 87 19 L88 44 L95 15 C96 9 102 10 102 17 L98 46 L110 22 C113 17 119 20 116 26 L105 52 L123 38 C128 34 132 39 127 44 L112 64 C109 74 107 82 107 90 Z" stroke="#5B1A1A" stroke-width="2" fill="#FCF8F2" />
-              <path d="M78 56 Q92 51 105 58" stroke="#C86A1F" stroke-width="1.8" stroke-linecap="round" />
-              <path d="M77 67 Q95 62 107 72" stroke="#B88B3B" stroke-width="1.8" stroke-linecap="round" />
-            </svg>
+          <div class="service-art service-art--photo">
+            <img src="images/palmistry-hast-rekha.jpg" alt="Close-up photograph of a real human open palm showing clear Hast Rekha lines" loading="lazy" />
           </div>
           <div class="service-body">
             <h3>Palmistry (Hast Rekha)</h3>
@@ -518,12 +531,8 @@
 
         <!-- 4. Marriage Matching -->
         <div class="service-card">
-          <div class="service-art" aria-hidden="true">
-            <svg viewBox="0 0 200 100" fill="none">
-              <circle cx="84" cy="50" r="25" stroke="#5B1A1A" stroke-width="2" />
-              <circle cx="116" cy="50" r="25" stroke="#C86A1F" stroke-width="2" />
-              <path d="M100 33 L104 45 L116 45 L106 52 L110 64 L100 57 L90 64 L94 52 L84 45 L96 45 Z" fill="#B88B3B" opacity="0.35" />
-            </svg>
+          <div class="service-art service-art--photo">
+            <img src="images/marriage-matching-var-vadhu.jpg" alt="Traditional Indian bride and groom during their wedding ceremony" loading="lazy" style="object-position: center 20%;" />
           </div>
           <div class="service-body">
             <h3>Marriage Matching (Gun Milan)</h3>
@@ -533,13 +542,8 @@
 
         <!-- 5. Gemstones -->
         <div class="service-card">
-          <div class="service-art" aria-hidden="true">
-            <svg viewBox="0 0 200 100" fill="none">
-              <polygon points="72,36 86,20 114,20 128,36 100,82" fill="#FCF8F2" stroke="#5B1A1A" stroke-width="2" stroke-linejoin="round" />
-              <line x1="72" y1="36" x2="128" y2="36" stroke="#C86A1F" stroke-width="1.6" />
-              <polyline points="86,20 100,36 114,20" stroke="#B88B3B" stroke-width="1.4" />
-              <line x1="100" y1="36" x2="100" y2="82" stroke="#B88B3B" stroke-width="1.4" />
-            </svg>
+          <div class="service-art service-art--photo">
+            <img src="images/gemstone-navratna.jpg" alt="Nine traditional Vedic Navratna gemstones arranged in a brass tray" loading="lazy" />
           </div>
           <div class="service-body">
             <h3>Gemstone (Ratna) Consultation</h3>
@@ -549,13 +553,8 @@
 
         <!-- 6. Pooja & Karmakand -->
         <div class="service-card">
-          <div class="service-art" aria-hidden="true">
-            <svg viewBox="0 0 200 100" fill="none">
-              <path d="M100 16 C108 27 108 35 100 42 C92 35 92 27 100 16 Z" fill="#C86A1F" />
-              <path d="M64 56 Q100 88 136 56 Z" fill="#5B1A1A" />
-              <ellipse cx="100" cy="56" rx="36" ry="7" fill="#B88B3B" opacity="0.35" stroke="#5B1A1A" stroke-width="1.6" />
-              <line x1="78" y1="84" x2="122" y2="84" stroke="#5B1A1A" stroke-width="2.5" stroke-linecap="round" />
-            </svg>
+          <div class="service-art service-art--photo">
+            <img src="images/karmakand-hawan-pandit.jpg" alt="Vedic pandit performing a traditional hawan ceremony" loading="lazy" style="object-position: center 25%;" />
           </div>
           <div class="service-body">
             <h3>Vedic Pooja &amp; Karmakand</h3>
