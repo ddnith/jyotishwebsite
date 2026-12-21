@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="format-detection" content="telephone=no" />
   <title>Pandit Dr. Shyam Sundar Pandey | Vedic Jyotish, Palmistry, Numerology &amp; Pooja</title>
   <meta name="description" content="Consult Pandit Dr. Shyam Sundar Pandey (PhD in Jyotish, Varanasi) for Vedic Astrology, Kundli Analysis, Palmistry, Numerology, Marriage Matching, Vastu, Gemstones, and online Pooja services." />
   <meta name="keywords" content="Vedic Astrology, Online Jyotish, Palmistry, Hast Rekha, Numerology, Kundli Analysis, Gun Milan, Gemstone Consultation, Online Pooja, Pandit Shyam Sundar Pandey" />
@@ -400,7 +401,15 @@
       color: rgba(255, 255, 255, 0.86);
     }
 
-    .cta-details a { text-decoration: underline; }
+    .phone-link {
+      white-space: nowrap;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .hero-meta .phone-link:hover { color: var(--maroon); }
+
+    .cta-details a { text-decoration: underline; white-space: nowrap; }
 
     footer {
       padding: 36px 0;
@@ -457,7 +466,7 @@
         <div class="hero-meta">
           <span>🌐 Online Phone &amp; Video Call</span>
           <span>🗣️ Hindi &amp; English</span>
-          <span>📞 +91 93739 55612</span>
+          <span>📞 <a href="tel:+919373955612" class="phone-link">+91 93739 55612</a></span>
         </div>
       </div>
 
