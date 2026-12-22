@@ -174,9 +174,22 @@
       color: var(--maroon);
       padding: 7px 14px;
       border-radius: 999px;
+      font-family: inherit;
       font-size: 0.84rem;
       font-weight: 600;
       margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .badge-link {
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .badge-link:hover {
+      background: #EFE2CE;
+      border-color: var(--gold);
+      transform: translateY(-1px);
     }
 
     .hero h1 { font-size: clamp(2.4rem, 4.4vw, 3.6rem); margin-bottom: 18px; }
@@ -214,6 +227,28 @@
     }
     .hero-card h3 { font-size: 1.45rem; margin-bottom: 4px; }
     .hero-card .cred { font-size: 0.88rem; color: var(--text-muted); }
+
+    .hero-degree-link {
+      margin-top: 10px;
+      padding: 6px 12px;
+      background: transparent;
+      border: none;
+      border-top: 1px solid var(--border);
+      width: 100%;
+      padding-top: 12px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--saffron);
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .hero-degree-link:hover {
+      color: var(--maroon);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
 
     /* Sections */
     section { padding: 72px 0; }
@@ -587,7 +622,9 @@
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <div class="badge">🎓 PhD in Jyotish • Sampurnanand Sanskrit Vishwavidyalaya, Varanasi</div>
+        <button type="button" class="badge badge-link" data-open-degree aria-label="View Vidyavaridhi PhD degree certificate">
+          🎓 PhD in Jyotish • Sampurnanand Sanskrit Vishwavidyalaya, Varanasi
+        </button>
         <h1>Authentic Vedic Guidance for Life, Career &amp; Peace</h1>
         <p>
           Honest, scripture-based Jyotish, Palmistry, Numerology, Kundli analysis, gemstone guidance, and traditional Pooja services by <strong>Pandit Dr. Shyam Sundar Pandey</strong>. Available online across India and worldwide.
@@ -609,6 +646,9 @@
         <img src="images/pandit-shyam-sundar-pandey.jpg" alt="Portrait of Pandit Dr. Shyam Sundar Pandey in traditional attire" class="hero-photo" />
         <h3>Pandit Dr. Shyam Sundar Pandey</h3>
         <div class="cred">Vedic Jyotish &amp; Karmakand Scholar</div>
+        <button type="button" class="hero-degree-link" data-open-degree aria-label="View Vidyavaridhi PhD degree certificate">
+          View Vidyavaridhi (PhD) Degree (2007) →
+        </button>
       </div>
     </div>
   </section>
@@ -734,7 +774,7 @@
       </div>
 
       <div class="degree-card">
-        <button type="button" class="degree-thumb-btn" id="openDegreeLightbox" aria-label="View full Vidyavaridhi PhD degree certificate">
+        <button type="button" class="degree-thumb-btn" id="openDegreeLightbox" data-open-degree aria-label="View full Vidyavaridhi PhD degree certificate">
           <img src="images/vidyavaridhi-phd-degree.jpg" alt="Vidyavaridhi (PhD) degree certificate awarded to Shyam Sundar Pandey by Sampurnanand Sanskrit Vishwavidyalaya, Varanasi on 6 February 2007" loading="lazy" />
           <span class="degree-thumb-caption">🔍 Tap to view full certificate</span>
         </button>
@@ -865,17 +905,21 @@
     document.getElementById('year').textContent = new Date().getFullYear();
 
     const degreeLightbox = document.getElementById('degreeLightbox');
-    const openDegreeBtn = document.getElementById('openDegreeLightbox');
+    const openDegreeTriggers = document.querySelectorAll('[data-open-degree]');
     const closeDegreeBtn = document.getElementById('closeDegreeLightbox');
+    let lastDegreeTrigger = null;
 
     function closeLightbox() {
       degreeLightbox.classList.remove('open');
-      openDegreeBtn.focus();
+      if (lastDegreeTrigger) lastDegreeTrigger.focus();
     }
 
-    openDegreeBtn.addEventListener('click', () => {
-      degreeLightbox.classList.add('open');
-      closeDegreeBtn.focus();
+    openDegreeTriggers.forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        lastDegreeTrigger = trigger;
+        degreeLightbox.classList.add('open');
+        closeDegreeBtn.focus();
+      });
     });
 
     closeDegreeBtn.addEventListener('click', closeLightbox);
