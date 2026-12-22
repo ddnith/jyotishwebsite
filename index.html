@@ -329,6 +329,146 @@
 
     .credential-list .dot { color: var(--saffron); font-weight: 700; margin-top: 1px; }
 
+    /* Verified Degree Card */
+    .degree-card {
+      margin-top: 40px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .degree-thumb-btn {
+      background: #FAF3E8;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      cursor: zoom-in;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: block;
+      width: 100%;
+    }
+
+    .degree-thumb-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(91, 26, 26, 0.12);
+    }
+
+    .degree-thumb-btn img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .degree-thumb-caption {
+      display: block;
+      margin-top: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--saffron);
+      text-align: center;
+    }
+
+    .degree-info h3 {
+      font-size: 1.65rem;
+      margin-bottom: 10px;
+    }
+
+    .degree-info .degree-sub {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .degree-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 24px;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    .degree-meta-item {
+      font-size: 0.9rem;
+    }
+
+    .degree-meta-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .degree-meta-value {
+      color: var(--maroon);
+      font-weight: 600;
+    }
+
+    .degree-meta-item--full {
+      grid-column: 1 / -1;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(34, 20, 16, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: min(92vw, 760px);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 85vh;
+      border-radius: 10px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      background: #fff;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg-surface);
+      color: var(--maroon);
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-close:hover { background: var(--bg-tint); }
+
     /* Steps */
     .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 
@@ -413,7 +553,9 @@
     }
 
     @media (max-width: 860px) {
-      .hero-grid, .about-grid, .steps-grid { grid-template-columns: 1fr; }
+      .hero-grid, .about-grid, .steps-grid, .degree-card { grid-template-columns: 1fr; }
+      .degree-thumb-btn { max-width: 260px; margin: 0 auto; }
+      .degree-meta { grid-template-columns: 1fr; }
       .nav-links { display: none; }
       .hero { padding: 44px 0 48px; }
       section { padding: 52px 0; }
@@ -566,27 +708,66 @@
 
   <!-- About Section -->
   <section id="about">
-    <div class="container about-grid">
-      <div class="about-text">
-        <div class="section-kicker">About Pandit Ji</div>
-        <h2>Rooted in Scholarship, Guided by Honesty</h2>
-        <p>
-          With formal doctoral training in Jyotish from Varanasi, Pandit Dr. Shyam Sundar Pandey combines deep academic mastery of classical Vedic texts with a disciplined, practical outlook on modern life.
-        </p>
-        <p>
-          His consultations focus on bringing clarity and peace of mind—never creating fear. Whenever remedies (<em>Upay</em>) are advised, they are kept simple, authentic, and realistic to follow.
-        </p>
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <div class="section-kicker">About Pandit Ji</div>
+          <h2>Rooted in Scholarship, Guided by Honesty</h2>
+          <p>
+            With formal doctoral training in Jyotish from Varanasi, Pandit Dr. Shyam Sundar Pandey combines deep academic mastery of classical Vedic texts with a disciplined, practical outlook on modern life.
+          </p>
+          <p>
+            His consultations focus on bringing clarity and peace of mind—never creating fear. Whenever remedies (<em>Upay</em>) are advised, they are kept simple, authentic, and realistic to follow.
+          </p>
+        </div>
+
+        <div class="credential-box">
+          <h3>Key Highlights</h3>
+          <ul class="credential-list">
+            <li><span class="dot">✓</span><span><strong>Vidyavaridhi (PhD) in Jyotish Shastra (2007)</strong> — Sampurnanand Sanskrit Vishwavidyalaya, Varanasi</span></li>
+            <li><span class="dot">✓</span><span><strong>Complete Karmakand Expertise</strong> — Proficient in all traditional Vedic Poojas &amp; Havans</span></li>
+            <li><span class="dot">✓</span><span><strong>Multi-System Insight</strong> — Kundli, Palmistry (Hast Rekha) &amp; Numerology</span></li>
+            <li><span class="dot">✓</span><span><strong>Online Worldwide Access</strong> — Consultations via Phone or Video Call</span></li>
+            <li><span class="dot">✓</span><span><strong>Bilingual Support</strong> — Comfortable in both Hindi and English</span></li>
+          </ul>
+        </div>
       </div>
 
-      <div class="credential-box">
-        <h3>Key Highlights</h3>
-        <ul class="credential-list">
-          <li><span class="dot">✓</span><span><strong>PhD in Jyotish</strong> — Sampurnanand Sanskrit Vishwavidyalaya, Varanasi</span></li>
-          <li><span class="dot">✓</span><span><strong>Complete Karmakand Expertise</strong> — Proficient in all traditional Vedic Poojas &amp; Havans</span></li>
-          <li><span class="dot">✓</span><span><strong>Multi-System Insight</strong> — Kundli, Palmistry (Hast Rekha) &amp; Numerology</span></li>
-          <li><span class="dot">✓</span><span><strong>Online Worldwide Access</strong> — Consultations via Phone or Video Call</span></li>
-          <li><span class="dot">✓</span><span><strong>Bilingual Support</strong> — Comfortable in both Hindi and English</span></li>
-        </ul>
+      <div class="degree-card">
+        <button type="button" class="degree-thumb-btn" id="openDegreeLightbox" aria-label="View full Vidyavaridhi PhD degree certificate">
+          <img src="images/vidyavaridhi-phd-degree.jpg" alt="Vidyavaridhi (PhD) degree certificate awarded to Shyam Sundar Pandey by Sampurnanand Sanskrit Vishwavidyalaya, Varanasi on 6 February 2007" loading="lazy" />
+          <span class="degree-thumb-caption">🔍 Tap to view full certificate</span>
+        </button>
+
+        <div class="degree-info">
+          <div class="section-kicker">Verified Academic Credential</div>
+          <h3>Vidyavaridhi (PhD) Degree Certificate</h3>
+          <p class="degree-sub">
+            Original doctoral degree awarded by Sampurnanand Sanskrit Vishwavidyalaya, Varanasi — displayed for complete transparency and trust.
+          </p>
+          <div class="degree-meta">
+            <div class="degree-meta-item">
+              <span class="degree-meta-label">University</span>
+              <span class="degree-meta-value">Sampurnanand Sanskrit Vishwavidyalaya, Varanasi</span>
+            </div>
+            <div class="degree-meta-item">
+              <span class="degree-meta-label">Degree Awarded</span>
+              <span class="degree-meta-value">Vidyavaridhi (PhD)</span>
+            </div>
+            <div class="degree-meta-item">
+              <span class="degree-meta-label">Scholar Name</span>
+              <span class="degree-meta-value">Shyam Sundar Pandey</span>
+            </div>
+            <div class="degree-meta-item">
+              <span class="degree-meta-label">Date &amp; Certificate No.</span>
+              <span class="degree-meta-value">6 February 2007 • No. 335</span>
+            </div>
+            <div class="degree-meta-item degree-meta-item--full">
+              <span class="degree-meta-label">Doctoral Research Topic</span>
+              <span class="degree-meta-value"><em>Jyotish-Shastra Drishtya Vyadhinam Anushilanam</em> — A study of diseases from the perspective of Vedic Astrology</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -672,8 +853,42 @@
     </div>
   </footer>
 
+  <!-- Degree Lightbox Modal -->
+  <div class="lightbox" id="degreeLightbox" role="dialog" aria-modal="true" aria-label="Vidyavaridhi PhD degree certificate">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" id="closeDegreeLightbox" aria-label="Close certificate preview">×</button>
+      <img src="images/vidyavaridhi-phd-degree.jpg" alt="Full view of Vidyavaridhi (PhD) degree certificate from Sampurnanand Sanskrit Vishwavidyalaya, Varanasi" />
+    </div>
+  </div>
+
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    const degreeLightbox = document.getElementById('degreeLightbox');
+    const openDegreeBtn = document.getElementById('openDegreeLightbox');
+    const closeDegreeBtn = document.getElementById('closeDegreeLightbox');
+
+    function closeLightbox() {
+      degreeLightbox.classList.remove('open');
+      openDegreeBtn.focus();
+    }
+
+    openDegreeBtn.addEventListener('click', () => {
+      degreeLightbox.classList.add('open');
+      closeDegreeBtn.focus();
+    });
+
+    closeDegreeBtn.addEventListener('click', closeLightbox);
+
+    degreeLightbox.addEventListener('click', (event) => {
+      if (event.target === degreeLightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && degreeLightbox.classList.contains('open')) {
+        closeLightbox();
+      }
+    });
   </script>
 </body>
 </html>
